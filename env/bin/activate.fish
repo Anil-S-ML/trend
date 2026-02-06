@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/lokesh/Youtube-trend-analysis/env
+set -gx VIRTUAL_ENV /mnt/c/Users/Anil.Kumar.XOR-IND/trend/env
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

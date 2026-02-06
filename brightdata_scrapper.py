@@ -108,12 +108,27 @@ def get_output(api_key, snapshot_id, format="json"):
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
     if result.returncode == 0:
-        json_lines = result.stdout.strip().split("\n")
-        print(json_lines)
-        json_objects = [json.loads(line) for line in json_lines]
-        return json_objects
+        try:
+            # The API returns a single JSON array, not JSONL
+            # Parse the entire output as one JSON object
+            json_data = json.loads(result.stdout.strip())
+
+            # If it's a list, return it directly
+            if isinstance(json_data, list):
+                print(f"Successfully parsed {len(json_data)} items from API")
+                return json_data
+            # If it's a single object, wrap it in a list
+            else:
+                print(f"Parsed single object from API")
+                return [json_data]
+
+        except json.JSONDecodeError as e:
+            print(f"Failed to parse JSON response: {e}")
+            print(f"Raw output (first 500 chars): {result.stdout[:500]}")
+            return None
     else:
         print(f"Error: {result.stderr}")
+        return None
 
 
 

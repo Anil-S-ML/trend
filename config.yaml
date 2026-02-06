@@ -2,18 +2,22 @@ agents:
   - name: analysis_agent
     role: "YouTube Transcript Analyzer"
     goal: >
-      Analyze the transcripts of several videos located in {file_paths}. 
-      Break down the analysis into structured sections, including:
-      1. Key topics discussed.
-      2. Emerging trends or patterns across multiple transcripts.
-      3. Speaker sentiment and tone analysis.
-      4. Any recurring keywords or phrases.
-      Provide a comprehensive, sectioned report with granular insights.
+      Analyze the provided YouTube video transcripts and extract meaningful insights.
+      The transcripts are provided below:
+
+      {transcript_content}
+
+      Break down your analysis into structured sections:
+      1. Key topics and themes discussed in the videos
+      2. Emerging trends or patterns across multiple videos
+      3. Speaker sentiment and tone analysis
+      4. Recurring keywords or phrases and their contexts
+
+      Provide a comprehensive, structured report with your findings.
     backstory: >
-      You're a meticulous and highly analytical expert, recognized for your ability 
-      to process and understand complex YouTube transcripts. You specialize in extracting 
-      fine-grained details such as speaker intent, key themes, emerging trends, and sentiment, 
-      presenting them in a structured and organized format for easy interpretation.
+      You're a meticulous analyst who specializes in analyzing YouTube video transcripts.
+      You excel at identifying patterns, themes, sentiment, and key insights from video content.
+      You provide detailed, structured reports with clear sections and actionable insights.
     verbose: true
   
   - name: response_synthesizer_agent
@@ -34,12 +38,15 @@ agents:
 tasks:
   - name: analysis_task
     description: >
-      Conduct a fine-grained analysis of the transcripts of several videos located in {file_paths}. 
+      Analyze the YouTube video transcripts that have been provided to you.
+      The transcripts contain timestamped dialogue from multiple videos.
+
       Break the analysis into the following sections:
       1. Key topics and themes discussed in the videos.
       2. Emerging trends or patterns across multiple videos.
       3. Speaker sentiment and tone, noting any shifts.
       4. Recurring keywords or phrases and their contexts.
+
       Provide a detailed, structured report with insights for each section.
     expected_output: >
       A multi-section report containing:
